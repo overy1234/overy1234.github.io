@@ -3,19 +3,31 @@
 <link rel="canonical" href="https://overy1234.github.io/merge-pdf.html"><meta property="og:url" content="https://overy1234.github.io/merge-pdf.html"><meta property="og:image" content="https://overy1234.github.io/share.png"><meta name="google-site-verification" content="EHQcsMs6GM1w7PovCjn3EFozwfUwyXGuJQJFyegul9E"><meta name="naver-site-verification" content="80ff3f71c16d03203b6a36f2f5595b14fd07298e"><meta name="google-adsense-account" content="ca-pub-5275088611290339">
 <link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF 합치기","inLanguage":"ko-KR","description":"PDF를 원하는 순서로 합쳐 하나의 파일로 저장하세요.","url":"https://overy1234.github.io/merge-pdf.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
-<script defer src="./common.js"></script><script defer src="./pdf-lib.min.js"></script><script defer src="./pdf.js"></script></head>
-<body><header><div class="wrap"><a class="brand" href="./"><img width="34" height="34" src="./logo.svg" alt="">일키트</a><nav><a href="./" >연봉 계산기</a><a href="./character-count.html" >글자수 세기</a><a href="./merge-pdf.html" aria-current="page">PDF 합치기</a><a href="./resume.html" >이력서 양식</a><a href="./compress-pdf.html" >PDF 용량 줄이기</a></nav><button class="menu quiet" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>도구</button></div></header>
+<script defer src="./common.js"></script><script defer src="./pdf-lib.min.js"></script><script defer src="./pdf.js"></script><script defer src="./pdf-demo.js"></script></head>
+<body><header><div class="wrap"><a class="brand" href="./"><img width="34" height="34" src="./logo.svg" alt="">일키트</a><nav id="tools" aria-label="무료 도구"><a href="./" >연봉 계산기</a><a href="./character-count.html" >글자수 세기</a><a href="./merge-pdf.html" aria-current="page">PDF 합치기</a><a href="./resume.html" >이력서 양식</a><a href="./compress-pdf.html" >PDF 용량 줄이기</a></nav><button class="menu quiet" aria-controls="tools" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>도구</button></div></header>
 <main class="wrap"><div class="hero"><div><h1>PDF 합치기</h1><p>PDF를 원하는 순서로 합쳐 하나의 파일로 저장하세요.</p></div><img alt="" src="./pdf.svg"></div>
-<noscript>도구를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+<noscript>도구를 사용하려면 자바스크립트를 켜 주세요. 아래 사용 방법과 예시는 바로 읽을 수 있어요.</noscript>
 <section class="card pdf">
- <div id="drop"><div class="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></div><h2>PDF 파일을 여기에 놓으세요</h2><p>최대 20개 · 합계 50MB · 비밀번호 없는 파일</p><input hidden type="file" accept=".pdf,application/pdf" multiple id="files"><button class="primary" id="pick">PDF 파일 선택</button></div>
- <div id="queue"></div>
+ <div id="drop"><div class="upload"><svg viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg></div><h2>PDF 파일을 여기에 놓으세요</h2><p>최대 20개 · 합계 50MB · 비밀번호 없는 파일</p><input hidden type="file" accept=".pdf,application/pdf" multiple id="files"><button class="primary" id="pick">PDF 파일 선택</button><button id="try-pdf" class="try">예시 PDF로 체험하기</button></div>
+ <div id="queue"></div><button hidden id="clear-pdf" class="quiet clear-pdf">목록 비우기</button>
  
  <div id="status" role="status"></div>
  <button id="run" class="primary" disabled>PDF 합치기</button>
  <a class="secondary" id="download" hidden>결과 PDF 다운로드</a>
  </section><p class="note">파일은 이 기기에서 처리해요. 작업 중에는 탭을 닫지 마세요.</p>
-<div class="article"><section class="card"><h2>이력서와 포트폴리오를 한 파일로 제출하기</h2><p>채용 공고에 순서가 없다면 이력서, 경력기술서, 포트폴리오 순으로 배치해 보세요. 파일을 선택한 뒤 화살표로 순서를 바꿀 수 있어요. 화면 위쪽 파일부터 각 문서의 모든 페이지가 들어가요.</p><h3>제출 전에 확인할 세 가지</h3><ol><li>완성된 PDF의 총 페이지 수가 원본의 합과 같은지 확인하세요.</li><li>문서가 바뀌는 지점의 방향과 빈 페이지를 살펴보세요.</li><li>지원 회사와 직무에 맞춰 파일명을 바꾸고, 다른 회사 이름이나 불필요한 개인정보가 남지 않았는지 확인하세요.</li></ol></section>
+<div class="article"><section class="card"><h2>이력서와 포트폴리오를 한 파일로 제출하기</h2><p>채용 공고에 순서가 없다면 이력서, 경력기술서, 포트폴리오 순으로 배치해 보세요. 파일을 선택한 뒤 화살표로 순서를 바꿀 수 있어요. 화면 위쪽 파일부터 각 문서의 모든 페이지가 들어가요.</p><h3>제출 전에 확인할 세 가지</h3><ol><li>완성된 PDF의 총 페이지 수가 원본의 합과 같은지 확인하세요.</li><li>문서가 바뀌는 지점의 방향과 빈 페이지를 살펴보세요.</li><li>지원 회사와 직무에 맞춰 파일명을 바꾸고, 다른 회사 이름이나 불필요한 개인정보가 남지 않았는지 확인하세요.</li></ol></section><section class="card lesson"><span class="eyebrow">예시 문서로 연습하기</span>
+<h2>6쪽으로 합친 뒤 어디를 확인할까요?</h2>
+<p>파일 선택 아래의 ‘예시 PDF로 체험하기’를 누르면 브라우저에서 세 문서를 만듭니다. 첫 장의 표제와 아래쪽의 원본 쪽 번호가 다르므로 합친 뒤에도 문서 경계를 알 수 있어요.</p>
+<div class="flow">
+<div><span>1쪽</span><strong>이력서</strong><p>Resume 1/1</p></div>
+<div><span>2~3쪽</span><strong>경력기술서</strong><p>Experience 1/2~2/2</p></div>
+<div><span>4~6쪽</span><strong>포트폴리오</strong><p>Portfolio 1/3~3/3</p></div>
+</div>
+<h3>포트폴리오를 먼저 보여 주고 싶다면</h3>
+<p>목록 세 번째 파일의 위쪽 화살표를 두 번 누르세요. 합친 파일의 1~3쪽이 포트폴리오, 4쪽이 이력서, 5~6쪽이 경력기술서가 됩니다. 실제 문서를 선택하기 전에는 ‘목록 비우기’로 예시를 지우세요.</p>
+<h3>가로·세로 방향이 섞인 문서를 제출할 때</h3>
+<p>가로 슬라이드는 가로로, 세로 이력서는 세로로 유지돼요. 뷰어의 ‘페이지에 맞추기’에서 장이 바뀔 때 글씨가 너무 작아지면 원본 편집기에서 여백과 용지 크기를 맞춘 뒤 다시 합치세요.</p>
+</section>
 <section class="card"><h2>자주 묻는 질문</h2><details><summary>같은 파일을 두 번 넣을 수 있나요?</summary><p>네. 추가할 때마다 목록에 남아요. 중복이 필요 없다면 해당 행의 삭제를 누르세요.</p></details><details><summary>비밀번호가 있는 PDF도 되나요?</summary><p>암호가 설정된 파일은 지원하지 않아요. 사용 권한이 있는 암호 없는 원본을 준비하세요.</p></details><details><summary>전자서명이나 입력 양식은 유지되나요?</summary><p>일반 문서용 도구예요. 서명 효력이 사라지거나 양식, 첨부, 책갈피, 링크가 달라질 수 있어요. 원본을 보관하고 결과를 확인한 뒤 제출하세요.</p></details></section>
 <section class="card related"><h2>다른 무료 도구</h2><a href="./">연봉 계산기 ›</a><a href="./character-count.html">글자수 세기 ›</a><a href="./resume.html">이력서 양식 ›</a><a href="./compress-pdf.html">PDF 용량 줄이기 ›</a></section></div></main>
-<footer class="wrap between"><span>© 2026 일키트</span><a href="./privacy.html">개인정보 처리방침 · 이용 안내</a></footer><div role="status" id="toast"></div></body></html>
+<footer class="wrap between"><span>© 2026 일키트</span><div><a href="./about.html">일키트 소개</a><a href="./about.html#contact">문의·오류 제보</a><a href="./privacy.html">개인정보 처리방침</a></div></footer><div role="status" id="toast"></div></body></html>

@@ -4,9 +4,9 @@
 <link rel="icon" href="./logo.svg"><link rel="stylesheet" href="./style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"글자수 세기","inLanguage":"ko-KR","description":"자기소개서의 글자 수와 바이트 수를 세고, 제출 한도를 확인하세요.","url":"https://overy1234.github.io/character-count.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <script defer src="./common.js"></script><script defer src="./count.js"></script></head>
-<body><header><div class="wrap"><a class="brand" href="./"><img width="34" height="34" src="./logo.svg" alt="">일키트</a><nav><a href="./" >연봉 계산기</a><a href="./character-count.html" aria-current="page">글자수 세기</a><a href="./merge-pdf.html" >PDF 합치기</a><a href="./resume.html" >이력서 양식</a><a href="./compress-pdf.html" >PDF 용량 줄이기</a></nav><button class="menu quiet" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>도구</button></div></header>
+<body><header><div class="wrap"><a class="brand" href="./"><img width="34" height="34" src="./logo.svg" alt="">일키트</a><nav id="tools" aria-label="무료 도구"><a href="./" >연봉 계산기</a><a href="./character-count.html" aria-current="page">글자수 세기</a><a href="./merge-pdf.html" >PDF 합치기</a><a href="./resume.html" >이력서 양식</a><a href="./compress-pdf.html" >PDF 용량 줄이기</a></nav><button class="menu quiet" aria-controls="tools" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>도구</button></div></header>
 <main class="wrap"><div class="hero"><div><h1>글자수 세기</h1><p>자기소개서의 글자 수와 바이트 수를 세고, 제출 한도를 확인하세요.</p></div><img alt="" src="./count.svg"></div>
-<noscript>도구를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+<noscript>도구를 사용하려면 자바스크립트를 켜 주세요. 아래 사용 방법과 예시는 바로 읽을 수 있어요.</noscript>
 <div class="grid count"><section class="card"><div class="between"><h2>내용 입력</h2><button class="quiet" id="clear">전체 지우기</button></div>
 <textarea id="text" aria-label="글자수를 셀 내용" placeholder="여기에 내용을 입력하거나 붙여넣으세요."></textarea>
 <div class="pair"><button class="secondary" id="paste">붙여넣기</button><button class="primary" id="copy">내용 복사</button></div></section>
@@ -14,6 +14,13 @@
 <div id="counts" aria-live="polite"></div><div class="pair"><div><label for="limit">제출 한도</label><input class="field" id="limit" type="number" value="500" min="1" max="10000000"></div><div><label for="unit">기준</label><select id="unit"><option>글자</option><option>UTF-8 byte</option><option>한글 2 byte</option></select></div></div>
 <progress max="100" value="0"></progress><p id="remain"></p></section></div>
 <div class="article"><section class="card"><h2>자기소개서 500자와 500바이트는 어떻게 다를까요?</h2><p>‘안녕 AI’는 공백을 포함하면 5자, 제외하면 4자예요. UTF-8로는 한글 2자가 6바이트, 공백과 영문 2자가 3바이트라서 총 9바이트예요. 한글을 2바이트로 세는 방식에서는 총 7바이트가 됩니다.</p><h3>채용 공고에 맞추는 순서</h3><ol><li>공고에서 공백 포함 여부와 단위를 확인해요.</li><li>각 문항을 따로 붙여넣고 한도를 입력해요. 초과해도 원문은 잘리지 않아요.</li><li>초과할 때는 ‘저는’, ‘생각합니다’처럼 반복되는 표현부터 덜어내세요. 역할과 성과 수치는 남겨두는 편이 좋아요.</li></ol></section>
+<section class="card lesson"><span class="eyebrow">자기소개서 줄이기</span>
+<h2>40자 안에 역할과 성과를 함께 남기려면</h2>
+<p>공백을 포함해 40자까지 쓸 수 있는 문항을 가정해 볼게요. 가상의 인턴 경험을 두 문장으로 비교했습니다. 바이트는 UTF-8 기준입니다.</p>
+<div class="flow two"><div><span>처음 쓴 글 · 61자 · 145바이트</span><p>저는 인턴으로 근무하는 동안 고객 문의 120건을 분류하고 총 15편의 안내문을 제작하는 업무를 담당했습니다.</p></div><div><span>다듬은 글 · 36자 · 80바이트</span><p>인턴 기간 고객 문의 120건을 분류해 안내문 15편을 썼습니다.</p></div></div>
+<p>‘근무하는 동안’을 ‘기간’으로 줄이고, ‘제작하는 업무를 담당했습니다’를 ‘썼습니다’로 바꿨어요. 업무 범위를 보여 주는 120건과 결과물 수인 15편은 그대로 남겼습니다. 두 번째 문장은 40자 제한에서 4자가 남지만 70바이트 제한이라면 아직 10바이트를 줄여야 해요.</p>
+<h3>같은 문장이 입력창마다 다르게 보이면</h3><p>첫 줄에 ‘지원’, 다음 줄에 ‘동기’를 적어 보세요. 이 도구의 공백 포함 기준은 5자, UTF-8은 13바이트예요. 줄바꿈을 두 문자로 저장하는 제출창에서는 1바이트 더 나올 수 있어요. 긴 원고라면 마감 전에 실제 입력창의 수치도 확인하세요.</p>
+</section>
 <section class="card"><h2>자주 묻는 질문</h2><details><summary>줄바꿈도 한 글자인가요?</summary><p>공백 포함 모드에서는 줄바꿈 하나를 LF 한 글자로 세요. 공백 제외 모드는 띄어쓰기, 탭, 줄바꿈 등 모든 공백 문자를 제거한 뒤 계산해요.</p></details><details><summary>채용 사이트와 숫자가 달라요.</summary><p>글자는 유니코드 코드 포인트 기준이고 결합 이모지는 여러 글자일 수 있어요. 한글 2바이트 방식은 ASCII 외 문자를 모두 2로 세는 추정치예요. 실제 제출창에서 마지막으로 확인하세요.</p></details><details><summary>작성 중인 글은 저장되나요?</summary><p>자동 저장하지 않아요. 새로고침이나 이동 전에 내용 복사로 원고를 따로 보관해 주세요.</p></details></section>
 <section class="card related"><h2>다른 무료 도구</h2><a href="./">연봉 계산기 ›</a><a href="./merge-pdf.html">PDF 합치기 ›</a><a href="./resume.html">이력서 양식 ›</a><a href="./compress-pdf.html">PDF 용량 줄이기 ›</a></section></div></main>
-<footer class="wrap between"><span>© 2026 일키트</span><a href="./privacy.html">개인정보 처리방침 · 이용 안내</a></footer><div role="status" id="toast"></div></body></html>
+<footer class="wrap between"><span>© 2026 일키트</span><div><a href="./about.html">일키트 소개</a><a href="./about.html#contact">문의·오류 제보</a><a href="./privacy.html">개인정보 처리방침</a></div></footer><div role="status" id="toast"></div></body></html>
